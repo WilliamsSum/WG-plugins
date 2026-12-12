@@ -26,7 +26,7 @@ const ROOT = path.resolve(__dirname, '..');
 function stripBom(text) {
   return text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
 }
-const PREFIX = 'https://raw.githubusercontent.com/Banan1cee/whale-girl-plugins/main/packages/';
+const PREFIX = 'https://raw.githubusercontent.com/WilliamsSum/whale-girl-plugins/main/packages/';
 const PERSONA = 'index-personas.json';
 const BY_API = { 1: 'index.json', 2: 'index-v2.json', 3: 'index-v3.json', 4: 'index-v4.json' };
 

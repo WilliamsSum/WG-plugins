@@ -4,7 +4,7 @@ const { execFileSync } = require('node:child_process');
 const path = require('node:path');
 const { collect } = require('./build-index');
 
-const repository = 'Banan1cee/whale-girl-plugins';
+const repository = 'WilliamsSum/whale-girl-plugins';
 const tag = 'plugin-packages';
 
 function missingPackageFiles(catalog, assets) {

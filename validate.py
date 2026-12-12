@@ -10,7 +10,7 @@ from urllib.request import HTTPRedirectHandler, build_opener
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
-PREFIX = 'https://raw.githubusercontent.com/Banan1cee/whale-girl-plugins/main/packages/'
+PREFIX = 'https://raw.githubusercontent.com/WilliamsSum/whale-girl-plugins/main/packages/'
 HOSTS = {'raw.githubusercontent.com', 'github.com', 'release-assets.githubusercontent.com',
          'objects.githubusercontent.com'}
 CATALOGS = {'index.json': 1, 'index-v2.json': 2, 'index-v3.json': 3, 'index-v4.json': 4}
