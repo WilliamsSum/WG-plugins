@@ -1,5 +1,14 @@
 # 鲸鲸插件市场
 
+## 鲸鲸 4.3.0
+
+本分支同步了鲸鲸 4.3.0 使用的统一协议目录。安装插件前请查看目录条目的最低宿主版本，并在客户端确认权限。
+
+- [鲸鲸 4.3.0 Windows 发行版](https://github.com/whalegirl12/whale_girl/releases/tag/windows-v4.3.0)
+- [统一协议插件目录](index-v5.json)
+- [上游插件市场](https://github.com/Muzi0336/WG-plugins)
+
+
 ## JavaScript 插件 API 4
 
 新版完整权限插件最低鲸鲸 4.1.2，支持 Node.js 生态与全部主程序 API，保留 Wasm 插件。
