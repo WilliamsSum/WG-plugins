@@ -199,6 +199,56 @@ class AuditTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'cannot be changed'):
                 audit.ensure_immutable(self.root, base)
 
+    def transfer_roots(self, before_owner, after_owner):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        roots = []
+        for label, version, owner in (('base', '1.0.0', before_owner),
+                                      ('candidate', '1.0.1', after_owner)):
+            root = Path(directory.name) / label
+            (root / 'packages').mkdir(parents=True)
+            (root / 'provenance').mkdir()
+            (root / 'packages/sample-1.0.0.zip').write_bytes(b'published package')
+            for name in audit.CATALOG_NAMES:
+                (root / name).write_text('[]', encoding='utf-8')
+            entry = {'Id': 'sample', 'Version': version, 'Api': 3, 'Kind': 'message',
+                     'Sha256': 'a' * 64}
+            (root / 'index-v3.json').write_text(json.dumps([entry]), encoding='utf-8')
+            proof = {'publisher': {'login': 'example', 'id': owner},
+                     'source': {'repository': 'example/plugin', 'commit': 'a' * 40, 'path': 'src'}}
+            (root / f'provenance/sample-{version}.json').write_text(json.dumps(proof), encoding='utf-8')
+            roots.append(root)
+        return roots[1], roots[0]
+
+    def test_exact_publisher_transfer_record_is_allowed(self):
+        root, base = self.transfer_roots(348211752, 189756771)
+        record = [{'plugin': 'sample', 'from_publisher_id': 348211752,
+                   'to_publisher_id': 189756771, 'reason': 'original account banned'}]
+        audit.ensure_immutable(root, base, transfers=record)
+
+    def test_nonmatching_publisher_transfer_is_blocked(self):
+        root, base = self.transfer_roots(348211752, 189756771)
+        for record in (
+                [{'plugin': 'other', 'from_publisher_id': 348211752,
+                  'to_publisher_id': 189756771, 'reason': 'wrong plugin'}],
+                [{'plugin': 'sample', 'from_publisher_id': 111,
+                  'to_publisher_id': 189756771, 'reason': 'wrong old publisher'}],
+                [{'plugin': 'sample', 'from_publisher_id': 348211752,
+                  'to_publisher_id': 222, 'reason': 'wrong new publisher'}]):
+            with self.subTest(record=record):
+                with self.assertRaisesRegex(ValueError, 'publisher transfer'):
+                    audit.ensure_immutable(root, base, transfers=record)
+
+    def test_publisher_transfer_without_record_is_blocked(self):
+        root, base = self.transfer_roots(348211752, 189756771)
+        with self.assertRaisesRegex(ValueError, 'publisher transfer'):
+            audit.ensure_immutable(root, base, transfers=[])
+
+    def test_reviewed_transfer_record_matches_only_followup_window(self):
+        self.assertTrue(audit.transfer_allowed('followup-window', 348211752, 189756771))
+        self.assertFalse(audit.transfer_allowed('followup-window', 348211752, 222))
+        self.assertFalse(audit.transfer_allowed('sample', 348211752, 189756771))
+
     def test_snapshot_never_downloads_or_executes_candidate_scripts(self):
         tree = {'tree': [{'path': 'install.ps1', 'type': 'blob', 'mode': '100644', 'size': 5},
                          {'path': 'security/audit.py', 'type': 'blob', 'mode': '100644', 'size': 5}]}

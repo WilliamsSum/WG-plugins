@@ -160,7 +160,41 @@ def provenance(root, entry, online):
             'source_scope': 'declared source; reproducible build not asserted'}
 
 
-def ensure_immutable(root, base):
+def publisher_transfers():
+    """维护者审核的发布者转移记录，只从可信扫描器自身目录读取，候选仓库无权自批。"""
+    file = TRUSTED / 'security/publisher-transfers.json'
+    if not file.exists():
+        return []
+    check(file.is_file() and not file.is_symlink() and file.stat().st_size <= 8192,
+          'invalid publisher transfer record')
+    records = json_data(file.read_bytes())
+    check(isinstance(records, list), 'publisher transfers must be an array')
+    seen = set()
+    for record in records:
+        check(isinstance(record, dict)
+              and set(record) == {'plugin', 'from_publisher_id', 'to_publisher_id', 'reason'}
+              and re.fullmatch(r'[a-z][a-z0-9-]{0,47}', record['plugin'])
+              and type(record['from_publisher_id']) is int and record['from_publisher_id'] > 0
+              and type(record['to_publisher_id']) is int and record['to_publisher_id'] > 0
+              and record['from_publisher_id'] != record['to_publisher_id']
+              and isinstance(record['reason'], str) and 0 < len(record['reason']) <= 200,
+              'invalid publisher transfer record')
+        key = (record['plugin'], record['from_publisher_id'])
+        check(key not in seen, 'duplicate publisher transfer record')
+        seen.add(key)
+    return records
+
+
+def transfer_allowed(plugin, before_owner, after_owner, transfers=None):
+    if transfers is None:
+        transfers = publisher_transfers()
+    return any(record['plugin'] == plugin
+               and record['from_publisher_id'] == before_owner
+               and record['to_publisher_id'] == after_owner
+               for record in transfers)
+
+
+def ensure_immutable(root, base, transfers=None):
     if base is None:
         return
     for old in (base / 'packages').glob('*.zip'):
@@ -179,7 +213,11 @@ def ensure_immutable(root, base):
             old_proof = base / 'provenance' / f"{old['Id']}-{old['Version']}.json"
             if old_proof.exists() and item['Api'] in (3, 4):
                 before_owner = json_data(old_proof.read_bytes())['publisher']['id']
-                check(provenance(root, item, False)['publisher']['id'] == before_owner, 'publisher transfer requires a separate policy review')
+                after_owner = provenance(root, item, False)['publisher']['id']
+                # 仅维护者预先审核并精确匹配插件与新旧发布者 ID 的转移可放行，其余照旧拦截。
+                check(after_owner == before_owner
+                      or transfer_allowed(item['Id'], before_owner, after_owner, transfers),
+                      'publisher transfer requires a separate policy review')
 
 
 def audit(root, output, runtime, *, online=False, base=None, node='node', context=None, native_runtime=None):
