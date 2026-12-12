@@ -1,0 +1,11 @@
+{
+  "publisher": {
+    "login": "WilliamsSum",
+    "id": 189756771
+  },
+  "source": {
+    "repository": "WilliamsSum/whale-girl-plugins",
+    "commit": "bb27b548f9abe855a18671ed0085eabf8765beeb",
+    "path": "plugins/followup-window"
+  }
+}
