@@ -30,7 +30,7 @@ Api 3 在 GitHub 托管的 Ubuntu 完整虚拟机内，用固定 commit 与 SHA-
 拿到安装 ZIP 后可用 GitHub CLI 验证正式来源：
 
 ```sh
-gh attestation verify plugin.zip --repo Banan1cee/whale-girl-plugins --signer-workflow Banan1cee/whale-girl-plugins/.github/workflows/security.yml
+gh attestation verify plugin.zip --repo WilliamsSum/whale-girl-plugins --signer-workflow WilliamsSum/whale-girl-plugins/.github/workflows/security.yml
 ```
 
 验证时还应打开该运行的报告，对照包哈希和 `status: passed`。签名只证明来源与流程，不证明无毒。当前客户端仍校验目录 SHA-256，尚未内置上述签名证明的自动验证。离线包保持明确的来源风险提示。

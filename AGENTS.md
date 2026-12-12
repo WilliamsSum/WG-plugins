@@ -19,7 +19,7 @@ Api 4 和 Api 3 一样要求逐版本溯源；执行检测必须使用可信策�
 ## 给 DSH 和其他编码代理
 
 1. 收到「制作插件」「把功能做成插件」或「上架插件」时，先确认作者要支持的鲸鲸版本、对应插件 API 和已发布的宿主扩展点。可以只读查看主程序源码来核对接口。
-2. 所有插件实现放在独立插件源码目录。插件上架 PR 的目标必须是 **`Banan1cee/whale-girl-plugins:main`**。提交前核对 GitHub 的 base repository 和 base branch。插件任务期间禁止修改主程序文件、提交宿主补丁、推送主仓库分支，或向 `Banan1cee/whale_girl`（旧名 `whale_gril`）发 PR。
+2. 所有插件实现放在独立插件源码目录。插件上架 PR 的目标必须是 **`WilliamsSum/whale-girl-plugins:main`**。提交前核对 GitHub 的 base repository 和 base branch。插件任务期间禁止修改主程序文件、提交宿主补丁、推送主仓库分支，或向 `whalegirl12/whale_girl`（旧名 `whale_gril`）发 PR。
 3. 如果目标版本缺少必要的扩展点，暂停上架，保留可独立交付的源码和草稿。用一句话说明哪个功能被卡住，再列出缺少的扩展点、所需输入输出和权限、影响的版本。只有用户明确要求另做宿主改动，才单独开展宿主任务。宿主接口开发、发布和插件上架分别跟踪。
 4. 如果当前环境没有可用于投稿的 GitHub 登录，交付源码和安装包（`plugins/<id>/` 与 `packages/<id>-<version>.zip`），供作者或维护者代交；目录条目、下载地址和 SHA-256 由市场 CI 生成，不需要附目录补丁。用户仅要求制作插件时，交付本地成果。用户要求上架时，走市场 PR，由维护者审核合并。
 
@@ -41,7 +41,7 @@ Api 4 和 Api 3 一样要求逐版本溯源；执行检测必须使用可信策�
 1. 按 [README 的打包规则](README.md#制作功能插件) 交付独立安装 ZIP。准备可审核的源码链接和构建步骤，列出插件 ID、版本、最低鲸鲸版本、所用 API 及权限。
 2. 用申报的最低兼容版本从本地安装 ZIP，验证启用、从卡片打开设置、运行、停用和卸载。需要授权时也测试拒绝。记录实测版本和结果。**没有对应客户端时**（例如新的 4.1.2 仍在发布前），改用 `node scripts/submit.js plugins/<id>` 的本地校验（打包 + 生成目录 + validate）代替，并在 PR 里注明「未 GUI 试装，已过本地校验」。
 3. PR 只提交两处：`plugins/<id>/plugin.json`（源码可放同目录）和 `packages/<id>-<version>.zip`。目录条目、下载地址和 SHA-256 由 `scripts/build-index.js` 在合并后自动生成，**不要手改 `index*.json`**（多人同时投稿也不会冲突）。更新时提升版本号并保留已发布的旧包。
-4. 只向 `Banan1cee/whale-girl-plugins:main` 提交上架 PR。PR 填写功能、源码、兼容版本、权限和试装结果。**上传通道现在就开放**：4.1 客户端尚未公开时也接收投稿，合并后条目立即进入目录，用户在装到支持该 Api 的客户端后就能看到并安装。因此 4.1 发布前允许先合并入库（先收录、后可用），但必须在 PR 里写明「所需客户端版本」；有正式客户端后补一条用同一份 ZIP 的试装记录即可。Api 3 仍须过 `security.yml` 检测。
+4. 只向 `WilliamsSum/whale-girl-plugins:main` 提交上架 PR。PR 填写功能、源码、兼容版本、权限和试装结果。**上传通道现在就开放**：4.1 客户端尚未公开时也接收投稿，合并后条目立即进入目录，用户在装到支持该 Api 的客户端后就能看到并安装。因此 4.1 发布前允许先合并入库（先收录、后可用），但必须在 PR 里写明「所需客户端版本」；有正式客户端后补一条用同一份 ZIP 的试装记录即可。Api 3 仍须过 `security.yml` 检测。
 
 ## 一句话上架（小白 + agent）
 
@@ -55,7 +55,7 @@ Api 4 和 Api 3 一样要求逐版本溯源；执行检测必须使用可信策�
    node scripts/provenance.js plugins/<id> --login <GitHub 名>     # Api 3 必需；设 GITHUB_TOKEN 可自动取数字 ID
    ```
 
-3. **提 PR**：fork → 推分支 → PR 到 `Banan1cee/whale-girl-plugins:main`。只提交 `plugins/<id>/`、`packages/<id>-<version>.zip`、`provenance/<id>-<version>.json`（Api 3）。
+3. **提 PR**：fork → 推分支 → PR 到 `WilliamsSum/whale-girl-plugins:main`。只提交 `plugins/<id>/`、`packages/<id>-<version>.zip`、`provenance/<id>-<version>.json`（Api 3）。
    - 首次贡献者的 PR 需要维护者点一次「Approve and run workflows」，CI 才会跑，属正常，不是失败。
 4. **做不到的两件事要如实告诉用户**：合并必须由维护者点；4.1 正式客户端未发布时无法 GUI 试装，在 PR 里注明「未 GUI 试装，已过本地校验」即可先入库。
 
@@ -63,7 +63,7 @@ Api 4 和 Api 3 一样要求逐版本溯源；执行检测必须使用可信策�
 
 ## 可以直接复制给 DSH
 
-> 按鲸鲸插件市场的 AGENTS.md 制作并上架这个功能。把实现放在独立插件里，所有配置和操作放在插件卡片的「设置」。先核对目标版本支持的接口，再交付源码、可独立安装的 ZIP 和测试结果（目录与 SHA-256 由市场 CI 生成，不用手改 `index*.json`）。上架 PR 只发到 Banan1cee/whale-girl-plugins 的 main。缺宿主接口就停在插件草稿并列出缺口，未经我另行明确授权，不改鲸鲸主程序，也不给主仓库发 PR。
+> 按鲸鲸插件市场的 AGENTS.md 制作并上架这个功能。把实现放在独立插件里，所有配置和操作放在插件卡片的「设置」。先核对目标版本支持的接口，再交付源码、可独立安装的 ZIP 和测试结果（目录与 SHA-256 由市场 CI 生成，不用手改 `index*.json`）。上架 PR 只发到 WilliamsSum/whale-girl-plugins 的 main。缺宿主接口就停在插件草稿并列出缺口，未经我另行明确授权，不改鲸鲸主程序，也不给主仓库发 PR。
 
 ## Api 3 消息插件开发版
 

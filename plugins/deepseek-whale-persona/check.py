@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline check of a built persona ZIP against the rules in
-Banan1cee/whale-girl-plugins/validate.py (persona branch of check_entry).
+WilliamsSum/whale-girl-plugins/validate.py (persona branch of check_entry).
 
 It does not download anything: the catalog rules that involve SHA-256 /
 Download URLs do not apply to a locally installed ZIP.

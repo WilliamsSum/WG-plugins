@@ -101,9 +101,9 @@ function main(argv) {
   git checkout -b plugin/${manifest.Id}
   git add ${path.posix.join('plugins', manifest.Id)} ${zip}${extra}
   git commit -m "plugin: ${manifest.Name} ${manifest.Version}"
-  gh repo fork Banan1cee/whale-girl-plugins --clone=false
+  gh repo fork WilliamsSum/whale-girl-plugins --clone=false
   git push -u <你的 GitHub 用户名> plugin/${manifest.Id}
-  gh pr create --repo Banan1cee/whale-girl-plugins --base main \\
+  gh pr create --repo WilliamsSum/whale-girl-plugins --base main \\
     --title "plugin: ${manifest.Name} ${manifest.Version}" \\
     --body "功能：…；所需客户端版本：${manifest.MinAppVersion}；本地校验：submit.js 通过"
 `);

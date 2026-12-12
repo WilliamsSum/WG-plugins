@@ -17,7 +17,7 @@ node test/run.js          # 2. 在 Node 里按宿主同样的导入跑一遍
 zip -j /tmp/api3-echo-1.0.0.zip plugin.json plugin.wasm
 ```
 
-然后在鲸鲸「插件市场 → 从本地安装」选这个 ZIP。没有 4.1 客户端时，先看 [`docs/插件消息流程Api3.md`](https://github.com/Banan1cee/whale_girl/blob/main/docs/插件消息流程Api3.md) 确认字段。
+然后在鲸鲸「插件市场 → 从本地安装」选这个 ZIP。没有 4.1 客户端时，先看 [`docs/插件消息流程Api3.md`](https://github.com/whalegirl12/whale_girl/blob/main/docs/插件消息流程Api3.md) 确认字段。
 
 ## 改成你自己的
 

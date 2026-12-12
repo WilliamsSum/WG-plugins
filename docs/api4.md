@@ -3,7 +3,7 @@
 最低客户端 **4.1.2**，不能装到 4.1.0/4.1.1。具体是否已发布，以鲸鲸 GitHub Releases 为准。
 旧 Wasm 目录、权限与预算保持原样。Api 4 单独进入 `index-v4.json`。
 
-完整协议与示例见主仓库 [JavaScript API 4](https://github.com/Banan1cee/whale_girl/blob/main/docs/插件JavaScriptApi4.md)。
+完整协议与示例见主仓库 [JavaScript API 4](https://github.com/whalegirl12/whale_girl/blob/main/docs/插件JavaScriptApi4.md)。
 可复制 `examples/api4-search` 开发。`node examples/api4-search/test.js` 验证九个触发/日期案例和结构化来源传递。
 
 包根目录仅 `plugin.json` + `plugin.js`；UTF-8 CommonJS，包 16 MiB、代码 8 MiB。

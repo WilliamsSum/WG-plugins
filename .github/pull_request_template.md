@@ -12,7 +12,7 @@
 
 ## 投稿自查
 
-- [ ] PR 的目标仓库和分支是 `Banan1cee/whale-girl-plugins:main`。
+- [ ] PR 的目标仓库和分支是 `WilliamsSum/whale-girl-plugins:main`。
 - [ ] 只加了 `plugins/<id>/` 和 `packages/<id>-<version>.zip`，**没有手改 `index*.json`**。
 - [ ] ZIP 根目录只有该类型允许的文件，清单与包内一致。
 - [ ] 所有插件配置和操作均在插件卡片的「设置」。

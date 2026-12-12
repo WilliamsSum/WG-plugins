@@ -64,7 +64,7 @@ fs.writeFileSync(path.join(HERE, 'dist', 'plugin.wasm'), wasm);
 
 const entry = {
   ...manifest,
-  Download: `https://raw.githubusercontent.com/Banan1cee/whale-girl-plugins/main/packages/${pkgName}`,
+  Download: `https://raw.githubusercontent.com/WilliamsSum/whale-girl-plugins/main/packages/${pkgName}`,
   Sha256: sha,
 };
 

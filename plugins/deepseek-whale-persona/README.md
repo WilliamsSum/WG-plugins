@@ -87,4 +87,4 @@ plugins/deepseek-whale-persona/plugin.json
 packages/deepseek-whale-persona-1.1.5.zip
 ```
 
-PR 目标固定为 `Banan1cee/whale-girl-plugins:main`，提交前核对 base 仓库与 base 分支。本次没有推送、没有开 PR。
+PR 目标固定为 `WilliamsSum/whale-girl-plugins:main`，提交前核对 base 仓库与 base 分支。本次没有推送、没有开 PR。

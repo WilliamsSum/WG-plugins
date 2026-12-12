@@ -24,9 +24,9 @@
 
 | 想知道 | 去哪看 |
 | --- | --- |
-| 能做什么、清单字段怎么填 | [宿主仓库·插件作者入门](https://github.com/Banan1cee/whale_girl/blob/main/docs/插件作者入门.md) |
+| 能做什么、清单字段怎么填 | [宿主仓库·插件作者入门](https://github.com/whalegirl12/whale_girl/blob/main/docs/插件作者入门.md) |
 | Api 1/2 接口与最小示例 | 本仓库 [`examples/`](examples/) |
-| Api 3 消息插件协议（7 个扩展点、输入 JSON、状态） | [插件消息流程Api3.md](https://github.com/Banan1cee/whale_girl/blob/main/docs/插件消息流程Api3.md) |
+| Api 3 消息插件协议（7 个扩展点、输入 JSON、状态） | [插件消息流程Api3.md](https://github.com/whalegirl12/whale_girl/blob/main/docs/插件消息流程Api3.md) |
 | 改几行就能跑通的 Api 3 模板 | [`examples/api3-echo/`](examples/api3-echo/) |
 | 分级检测、溯源与代交 | [`security/README.md`](security/README.md) |
 
@@ -38,7 +38,7 @@
 
 **分享个人预设可以直接发 ZIP。** 使用支持人设包的鲸鲸版本，在「插件市场 → 从本地安装」导入。群内分享无需 GitHub 账号。接收者仅安装来源可信的 ZIP。公开上架功能插件时，作者没有 GitHub 账号也可以把投稿资料交给愿意代交的协作者。
 
-**插件上架 PR 的唯一目标是 `Banan1cee/whale-girl-plugins:main`，由市场维护者审核合并。** 开始前请读 [插件投稿规范与 DSH 指令](AGENTS.md)。插件应是能独立安装的包，配置和操作统一放在「插件市场 → 已安装 → 设置」。
+**插件上架 PR 的唯一目标是 `WilliamsSum/whale-girl-plugins:main`，由市场维护者审核合并。** 开始前请读 [插件投稿规范与 DSH 指令](AGENTS.md)。插件应是能独立安装的包，配置和操作统一放在「插件市场 → 已安装 → 设置」。
 
 如果目标版本的鲸鲸缺少所需接口，请保留插件草稿，列出缺少的扩展点，再交给作者决定。开发或上架插件的指令只授权插件范围，禁止据此修改鲸鲸主程序或给主仓库开 PR。
 
@@ -99,4 +99,4 @@ Api 1 工具只能读取用户在该工具页面输入的文字。Wasm 没有联
 
 在适用法律允许的范围内，第三方插件按现状提供，鲸鲸项目及插件市场维护者不就其作额外保证，亦不承担超出法定或另行明确约定范围的责任。插件作者应对自己发布的内容和行为承担相应责任。本说明不排除依法不得免除的责任，也不剥夺用户法定权利，不能替代安全控制和必要审核。
 
-[完整免责声明](https://github.com/Banan1cee/whale_girl/blob/main/docs/插件免责声明.md)也可在含此说明的新版客户端「插件市场 → 免责声明」离线阅读。
+[完整免责声明](https://github.com/whalegirl12/whale_girl/blob/main/docs/插件免责声明.md)也可在含此说明的新版客户端「插件市场 → 免责声明」离线阅读。
